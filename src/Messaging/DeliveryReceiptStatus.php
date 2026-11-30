@@ -7,7 +7,7 @@ namespace Fapost\Foundation\Messaging;
 /**
  * What a provider reports about an outbound message after it was handed over.
  *
- * Since foundation 0.51, experimental.
+ * @experimental Since foundation 0.51.
  */
 enum DeliveryReceiptStatus: string
 {

@@ -10,9 +10,11 @@ use InvalidArgumentException;
  * A provider's report on one outbound message: its new delivery status.
  *
  * The id is the provider's id of an outbound message, the same id the connector's sender returned in
- * {@see DeliveryResult::$providerMessageId}.
+ * {@see DeliveryResult::$providerMessageId}. It must be unique within the channel: a provider that numbers messages per
+ * chat composes the chat and the message (`<chat>:<message>`) in its sender and in its receipts alike, or one receipt
+ * would update every message of the channel with that number.
  *
- * Since foundation 0.51, experimental.
+ * @experimental Since foundation 0.51.
  */
 final readonly class DeliveryReceipt
 {
