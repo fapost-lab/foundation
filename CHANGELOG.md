@@ -4,6 +4,14 @@ Notable changes to `fapost/foundation`. Versions follow [Semantic Versioning](ht
 major version is `0`, a minor release may break what is marked `@experimental`, and says so here. Releases
 before 0.14.0 are described by their tags on GitHub.
 
+## 0.51.1
+
+### Changed
+
+- `Messaging\DeliveryReceipt` and `Messaging\DeliveryReceiptStatus` carry the `@experimental` tag, and
+  `DeliveryReceipt` says its provider message id must be unique within the channel: a provider that numbers messages
+  per chat composes `<chat>:<message>` in its sender and its receipts alike. Documentation only.
+
 ## 0.51.0
 
 ### Added
