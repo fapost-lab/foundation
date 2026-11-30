@@ -4,6 +4,20 @@ Notable changes to `fapost/foundation`. Versions follow [Semantic Versioning](ht
 major version is `0`, a minor release may break what is marked `@experimental`, and says so here. Releases
 before 0.14.0 are described by their tags on GitHub.
 
+## 0.51.0
+
+### Added
+
+- `Messaging\DeliveryReceiptStatus` (experimental): what a provider reports about an outbound message — `Sent`,
+  `Delivered`, `Read` or `Failed`.
+- `Messaging\DeliveryReceipt` (experimental): one provider report, a `providerMessageId` (the id the connector's sender
+  returned in `DeliveryResult::$providerMessageId`) and a `DeliveryReceiptStatus`. An empty or whitespace id throws
+  `InvalidArgumentException`.
+- `Channel\ReportsDeliveryReceiptsInterface` (experimental): an optional interface a `ChannelInboundAdapterInterface`
+  may also implement — `deliveryReceipts(array $payload): array` returns the `DeliveryReceipt`s a webhook body carries,
+  so Core can update the delivery status of the outbound message. An older Core that does not know the interface
+  ignores it.
+
 ## 0.50.0
 
 ### Added
