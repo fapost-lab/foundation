@@ -4,6 +4,33 @@ Notable changes to `fapost/foundation`. Versions follow [Semantic Versioning](ht
 major version is `0`, a minor release may break what is marked `@experimental`, and says so here. Releases
 before 0.14.0 are described by their tags on GitHub.
 
+## 0.52.0
+
+### Added
+
+- `Messaging\ButtonAction::OpenUrl` (`open_url`) and `ButtonAction::OpenWebApp` (`open_web_app`), experimental: a
+  button that opens an address in a browser, or as a web app inside the messenger (a Telegram Mini App). A press
+  reports nothing to the bot. Existing cases are unchanged; code that matches every case of the enum needs branches
+  for the new ones.
+- `Messaging\Button::$url` (experimental): the absolute `https` address a URL or web-app button opens, last in the
+  constructor and `null` by default, so existing calls are unchanged. It is required for, and only for, those two
+  actions; a missing, non-`https` or host-less URL, or a URL on any other action, throws `InvalidArgumentException`.
+  The URL is a field of its own: a payload stays reserved to callback buttons. A `Button` serialized by an earlier
+  version unserializes with a `null` URL.
+- `Messaging\ButtonAction::isInline()` and `ButtonAction::opensUrl()`, and `Messaging\ButtonSet::isInline()`
+  (experimental): whether buttons are drawn under the message (callback, URL and web-app buttons) or in place of the
+  user's keyboard (reply, contact and location buttons), and whether a button carries a URL.
+- `Messaging\ChannelCapability::WebAppButtons` (`web_app_buttons`, experimental): the channel shows an `OpenWebApp`
+  button.
+
+### Changed
+
+- `Messaging\ButtonSet` now groups actions by placement: callback, URL and web-app buttons may share a set, and
+  reply, contact and location buttons may share a set, but the two groups never mix. Sets valid before stay valid.
+- `ButtonSet::expectsCallback()` says whether the set holds any callback button. For every set valid before 0.52 the
+  answer is unchanged, but a set of URL or web-app buttons alone is inline without expecting a callback: a connector
+  that chose inline versus keyboard markup by `expectsCallback()` must switch to `isInline()`.
+
 ## 0.51.1
 
 ### Changed

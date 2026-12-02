@@ -35,4 +35,31 @@ final class MessagePayloadTest extends TestCase
         $this->assertSame(ButtonAction::Callback, $restored->rows[0][1]->action);
         $this->assertSame('p-2', $restored->rows[0][1]->payload);
     }
+
+    public function test_a_web_app_button_survives_php_serialization(): void
+    {
+        $buttons = new ButtonSet([[new Button('Open form', ButtonAction::OpenWebApp, url: 'https://example.com/tma/form/1')]]);
+
+        /** @var ButtonSet $restored */
+        $restored = unserialize(serialize($buttons));
+
+        $this->assertEquals($buttons, $restored);
+        $this->assertSame(ButtonAction::OpenWebApp, $restored->rows[0][0]->action);
+        $this->assertSame('https://example.com/tma/form/1', $restored->rows[0][0]->url);
+    }
+
+    public function test_a_button_serialized_before_the_url_field_restores_without_a_url(): void
+    {
+        // A callback button as foundation 0.51 serialized it: three properties, no `url`.
+        $serialized = 'O:34:"Fapost\\Foundation\\Messaging\\Button":3:{s:5:"label";s:3:"Yes";s:6:"action";'
+            . 'E:49:"Fapost\\Foundation\\Messaging\\ButtonAction:Callback";s:7:"payload";s:3:"p-1";}';
+
+        /** @var Button $restored */
+        $restored = unserialize($serialized);
+
+        $this->assertSame('Yes', $restored->label);
+        $this->assertSame(ButtonAction::Callback, $restored->action);
+        $this->assertSame('p-1', $restored->payload);
+        $this->assertNull($restored->url);
+    }
 }
