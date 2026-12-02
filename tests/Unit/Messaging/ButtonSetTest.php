@@ -67,4 +67,36 @@ final class ButtonSetTest extends TestCase
 
         new ButtonSet([[new Button('A', payload: 'a')], [new Button('B', ButtonAction::Reply)]]);
     }
+
+    public function test_a_web_app_set_is_inline_without_expecting_a_callback(): void
+    {
+        $set = new ButtonSet([[new Button('Open form', ButtonAction::OpenWebApp, url: 'https://example.com/tma/form/1')]]);
+
+        $this->assertTrue($set->isInline());
+        $this->assertFalse($set->expectsCallback());
+    }
+
+    public function test_url_web_app_and_callback_buttons_share_an_inline_set(): void
+    {
+        $set = new ButtonSet([
+            [new Button('Docs', ButtonAction::OpenUrl, url: 'https://example.com/docs')],
+            [new Button('Form', ButtonAction::OpenWebApp, url: 'https://example.com/form'), new Button('Skip', payload: 'skip')],
+        ]);
+
+        $this->assertTrue($set->isInline());
+        $this->assertTrue($set->expectsCallback());
+    }
+
+    public function test_callback_and_reply_sets_keep_their_placement(): void
+    {
+        $this->assertTrue((new ButtonSet([[new Button('A', payload: 'a')]]))->isInline());
+        $this->assertFalse((new ButtonSet([[new Button('A', ButtonAction::Reply)]]))->isInline());
+    }
+
+    public function test_url_buttons_cannot_be_mixed_with_keyboard_buttons(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        new ButtonSet([[new Button('Form', ButtonAction::OpenWebApp, url: 'https://example.com/form')], [new Button('B', ButtonAction::ShareContact)]]);
+    }
 }

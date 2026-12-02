@@ -40,4 +40,11 @@ enum ChannelCapability: string
      * Callback buttons of older messages stay pressable after newer messages were sent.
      */
     case PersistentButtons = 'persistent_buttons';
+
+    /**
+     * Shows a {@see ButtonAction::OpenWebApp} button, which opens a web app inside the messenger (a Telegram Mini App).
+     *
+     * Since foundation 0.52, experimental.
+     */
+    case WebAppButtons = 'web_app_buttons';
 }
