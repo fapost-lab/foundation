@@ -4,6 +4,16 @@ Notable changes to `fapost/foundation`. Versions follow [Semantic Versioning](ht
 major version is `0`, a minor release may break what is marked `@experimental`, and says so here. Releases
 before 0.14.0 are described by their tags on GitHub.
 
+## 0.53.0
+
+### Added
+
+- `Tenancy\Contracts\TenantDataExportInterface` (`@experimental`): `pageUrl($tenantId)` gives the absolute URL of the
+  page on the tenant's own host where its administrators request and download an export of the workspace's data, or
+  `null` when the installation offers none. Implemented by Core. Only the page: no way to start, list or download an
+  export through the contract, and never a link to the file. A package that links to it treats a missing interface,
+  binding or an exception as "no export offered".
+
 ## 0.52.0
 
 ### Added
